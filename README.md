@@ -149,7 +149,7 @@ data/raw/test.csv
 ### 5. Run pipeline
 
 ```bash
-python -m scripts.run_pipeline.py
+python -m scripts.run_pipeline
 ```
 
 ---
