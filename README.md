@@ -1,69 +1,82 @@
-# 🏥 Medical Kit Usefulness Prediction
+# Medical Kit Usefulness Prediction
 
-This project is a machine learning solution developed as part of a hiring challenge.
-The goal is to predict whether a medical kit will be useful based on historical data.
-
----
-
-## 🔗 Repository
-
-GitHub: https://github.com/gopal092003/Medical-Kit-Usefulness-Prediction
+A machine learning solution developed for a hiring challenge to predict whether a medical kit is likely to be useful based on historical travel, sales, and product information. The project follows a modular pipeline covering data preprocessing, feature engineering, model training, evaluation, and prediction.
 
 ---
 
-## 📌 Problem Statement
+## Overview
 
-Given data related to medical kits (such as duration, sales, commission, product, destination, etc.), the objective is to:
+The objective of this project is to build a binary classification model that predicts the usefulness of a medical kit using historical records containing travel duration, sales, commission, destination, product details, and other related features.
 
-> Predict the **target variable** indicating whether a medical kit is useful.
-
-This is formulated as a **binary classification problem**.
+The solution emphasizes a structured machine learning workflow, from data preparation to model evaluation and submission generation.
 
 ---
 
-## ⚙️ Approach
+## Problem Statement
 
-The solution follows a structured ML pipeline:
+Given historical information about medical kits, predict whether a kit will be useful.
 
-1. **Data Loading**
-2. **Preprocessing & Feature Engineering**
-3. **Model Training**
-4. **Cross-Validation**
-5. **Prediction & Submission Generation**
+This is formulated as a **binary classification** problem.
 
 ---
 
-## 🧠 Feature Engineering
+## Approach
 
-Key transformations applied:
+The project follows a standard machine learning pipeline:
 
-* Clipping negative values (`Duration`, `Sales`)
-* Derived features:
-
-  * `Commission_Rate`
-  * `Sales_per_Duration`
-  * `Is_Short_Trip`
-  * `High_Sales`
-* Missing value handling:
-
-  * `Gender` filled with a separate category
-* Frequency Encoding:
-
-  * `Distributor`
-  * `Product`
-  * `Destination`
+* Data loading
+* Data preprocessing
+* Feature engineering
+* Model training
+* Cross-validation
+* Prediction generation
 
 ---
 
-## 🤖 Model
+## Feature Engineering
 
-* **Algorithm:** XGBoost Classifier
-* **Evaluation Metric:** ROC-AUC
-* **Validation Strategy:** Stratified K-Fold (5 splits)
+Several preprocessing and feature engineering techniques were applied to improve model performance.
+
+### Data Cleaning
+
+* Clipped negative values for `Duration` and `Sales`
+* Handled missing values
+* Treated missing `Gender` values as a separate category
+
+### Derived Features
+
+* `Commission_Rate`
+* `Sales_per_Duration`
+* `Is_Short_Trip`
+* `High_Sales`
+
+### Encoding
+
+Frequency encoding was applied to the following categorical features:
+
+* Distributor
+* Product
+* Destination
 
 ---
 
-## 📁 Project Structure
+## Model
+
+**Algorithm**
+
+* XGBoost Classifier
+
+**Evaluation Metric**
+
+* ROC-AUC
+
+**Validation Strategy**
+
+* Stratified K-Fold Cross-Validation (5 folds)
+
+---
+
+## Project Structure
 
 ```
 project/
@@ -75,18 +88,18 @@ project/
 ├── notebooks/
 │   └── gopal_gupta.ipynb
 │
-├── src/
-│   ├── data.py
-│   ├── preprocess.py
-│   ├── model.py
-│   ├── train.py
-│   └── predict.py
+├── outputs/
+│   └── submission.csv
 │
 ├── scripts/
 │   └── run_pipeline.py
 │
-├── outputs/
-│   └── submission.csv
+├── src/
+│   ├── data.py
+│   ├── model.py
+│   ├── predict.py
+│   ├── preprocess.py
+│   └── train.py
 │
 ├── requirements.txt
 └── README.md
@@ -94,69 +107,69 @@ project/
 
 ---
 
-## 🚀 How to Run
+## Installation
 
-### 1. Clone the repository
+Clone the repository:
 
-```bash
+```
 git clone https://github.com/gopal092003/Medical-Kit-Usefulness-Prediction.git
+
 cd Medical-Kit-Usefulness-Prediction
 ```
 
----
+Create a virtual environment:
 
-### 2. Create virtual environment
-
-```bash
+```
 python -m venv venv
 ```
 
-Activate:
+Activate the environment:
 
 **Windows**
 
-```bash
+```
 venv\Scripts\activate
 ```
 
-**Mac/Linux**
+**macOS / Linux**
 
-```bash
+```
 source venv/bin/activate
 ```
 
----
+Install the required packages:
 
-### 3. Install dependencies
-
-```bash
+```
 pip install -r requirements.txt
 ```
 
 ---
 
-### 4. Add data
+## Dataset
 
-Place your dataset in:
+Place the datasets in the following directory:
 
 ```
-data/raw/train.csv
-data/raw/test.csv
+data/raw/
+├── train.csv
+└── test.csv
 ```
 
 ---
 
-### 5. Run pipeline
+## Running the Pipeline
 
-```bash
+Execute the complete pipeline using:
+
+```
 python -m scripts.run_pipeline
 ```
 
 ---
 
-## 📊 Output
+## Output
 
-* Final predictions will be saved in:
+The generated predictions are saved as:
 
 ```
 outputs/submission.csv
@@ -164,37 +177,39 @@ outputs/submission.csv
 
 ---
 
-## 📈 Results
+## Results
 
-* Model evaluated using **ROC-AUC**
-* Cross-validation ensures robust performance estimation
-
----
-
-## ⚠️ Notes
-
-* Frequency encoding is computed independently on train and test (as per original notebook logic)
-* No heavy hyperparameter tuning was performed (baseline optimized solution)
+* XGBoost was used as the primary classification model.
+* Model performance was evaluated using ROC-AUC.
+* Stratified K-Fold cross-validation was used to obtain a more reliable estimate of model performance.
 
 ---
 
-## 🔮 Future Improvements
+## Notes
 
-* Proper encoding pipeline to avoid leakage
-* Hyperparameter tuning (Optuna / GridSearch)
+* Frequency encoding is computed independently for the training and test datasets, following the original competition notebook.
+* The project focuses on building a strong baseline rather than extensive hyperparameter optimization.
+
+---
+
+## Future Improvements
+
+* Leakage-safe encoding pipeline
+* Hyperparameter optimization using Optuna
 * Feature selection
 * Model ensembling
-* Experiment tracking (MLflow)
+* Experiment tracking with MLflow
 
 ---
 
-## 👤 Author
+## Author
 
 **Gopal Gupta**
+
 GitHub: https://github.com/gopal092003
 
 ---
 
-## 📜 License
+## License
 
-This project is for educational and evaluation purposes only.
+This project is intended for educational and evaluation purposes.
